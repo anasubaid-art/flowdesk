@@ -1,0 +1,73 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+@layer components {
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: $z-sticky;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-8) var(--space-16);
+        background: var(--color-neutral-0);
+        border-bottom: $border-width solid var(--color-neutral-200);
+
+        &--logo,
+        &--link {
+            display: flex;
+            align-items: center;
+            min-height: $touch-target;
+            text-decoration: none;
+        }
+
+        &--logo {
+            font-weight: $weight-bold;
+            color: var(--color-primary-500);
+        }
+
+        &--link {
+            color: var(--color-neutral-500);
+
+            &.active {
+                color: var(--color-primary-500);
+            }
+        }
+
+        &--toggle {
+            min-height: $touch-target;
+            padding: 0 var(--space-16);
+            font: inherit;
+            color: var(--color-neutral-900);
+            background: transparent;
+            border: $border-width solid var(--color-neutral-200);
+            border-radius: var(--radius-8);
+        }
+
+        &--nav {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+
+            &--open {
+                display: flex;
+            }
+        }
+
+        @include respond-to('md') {
+            padding: var(--space-8) var(--space-32);
+
+            &--toggle {
+                display: none;
+            }
+
+            &--nav {
+                display: flex;
+                flex-direction: row;
+                gap: var(--spac-24);
+                width: auto;
+            }
+        }
+    }
+}

@@ -1,3 +1,25 @@
+import {Routes, Route} from 'react-router';
+import PublicLayout from './layouts/PublicLayout';
+
+function Page({title}) {
+  return <h1 className="p-16">{title}</h1>;
+}
+
 export default function App() {
-  return <h1 className="p-16">FlowDesk</h1>
+  return (
+    <Routes>
+      <Route element={<PublicLayout/>}>
+      <Route path="/" element={<Page title="Home"/>} />
+      <Route path="/how-it-works" element={<Page title="How it works"/>} />
+      <Route path="/pricing" element={<Page title="Pricing"/>} />
+      </Route>
+      <Route path="/login" element={<Page title="Login"/>} />
+      <Route path="/signup" element={<Page title="Sign up"/>} />
+      <Route path="/app/dashboard" element={<Page title="Dashboard"/>} />
+      <Route path="/app/board" element={<Page title="Board"/>} />
+      <Route path="/app/projects" element={<Page title="Projects"/>} />
+      <Route path="/app/settings" element={<Page title="Settings"/>} />
+      <Route path="*" element={<Page title="404: Page  not found"/>} />
+    </Routes>
+  );
 }
