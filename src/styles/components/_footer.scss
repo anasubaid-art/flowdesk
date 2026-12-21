@@ -1,0 +1,37 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as  *;
+
+@layer components {
+    .footer {
+        padding: var(--space-48) var(--space-16);
+        background: var(--color-neutral-50);
+        color: var(--color-neutral-900);
+        font-size: $font-sm;
+        line-height: $line-sm;
+
+        &--title {
+            margin-bottom: var(--space-8);
+            font-size: $font-sm;
+            line-height: $line-sm;
+        }
+
+        &--link {
+            display: flex;
+            align-items: center;
+            min-height: $touch-target;
+            color: var(--color-neutral-500);
+            text-decoration: none;
+        }
+
+        &--copy {
+            margin: var(--space-32) 0 0;
+            padding-top: var(--space-24);
+            color: var(--color-neutral-500);
+            border-top: $border-width solid var(--color-neutral-200);
+        }
+
+        @include respond-to('md') {
+            padding: var(--space-48) var(--space-32);
+        }
+    }
+}
