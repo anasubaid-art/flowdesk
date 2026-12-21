@@ -1,0 +1,16 @@
+@use 'sass:list';
+$type: (
+    'h1': (32px, 40px, 700),
+    'h2': (24px, 32px, 600),
+    'h3': (20px, 28px, 600),
+);
+@layer base {
+    @each $tag, $style in $type {
+        #{$tag} {
+            font-size: list.ntn($style, 1);
+            line-height: list.nth($style, 2);
+            font-weight: list.ntn($style, 3);
+            margin: 0;
+        }
+    }
+}

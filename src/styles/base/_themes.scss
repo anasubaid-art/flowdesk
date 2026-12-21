@@ -1,0 +1,23 @@
+@use 'sass:list';
+@use '../abstracts/tokens' as *;
+
+:root {
+    @each $name, $pair in $colors {
+        --color-#{$name}: #{list.nth($pair, 1)};
+    }
+    @each $size in $spaces {
+        --space-#{$size}: #{$size * 1px};
+    }
+    @each $name, $value in $radii {
+        --radius-#{$name}: #{$value};
+    }
+    @each $name, $value in $shadows {
+        --shadow-#{$name}: #{$value};
+    }
+}
+
+[data-theme='dark'] {
+    @each $name, $pair in $colors {
+        --color-#{$name}: #{list.nth($pair, 2)};
+    }
+}
