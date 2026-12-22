@@ -6,3 +6,18 @@
         @content;
     }
 }
+
+@mixin focus-ring {
+    outline: $focus-width solid var(--color-primary-500);
+    outline-offset: $focus-width;
+}
+
+@mixin button-variant($bg, $color, $hover-bg, $border) {
+    background: $bg;
+    color: $color;
+    border-color: $border;
+
+    &:hover:not(:disabled) {
+        background: $hover-bg;
+    }
+}

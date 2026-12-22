@@ -1,0 +1,65 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+@layer components {
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: $touch-target;
+        padding: 0 var(--space-16);
+        font: inherit;
+        font-weight: $weight-semibold;
+        text-decoration: none;
+        cursor: pointer;
+        border: $border-width solid transparent;
+        transition: background-color $duration-150 $easing;
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+
+        &:active {
+            transform: translateY($border-width);
+        }
+
+        &--primary {
+            @include button-variant(
+                var(--color-primary-500),
+                var(--color-neutral-0),
+                var(--color-primary-600),
+                transparent
+            );
+        }
+
+        &--secondary {
+            @include button-variant(
+                var(--color-neutral-0),
+                var(--color-neutral-900),
+                var(--color-neutral-50),
+                var(--color-neutral-200)
+            );
+        }
+
+        &--ghost {
+            @include button-variant(
+                transparent,
+                var(--color-primary-500),
+                ver(--color-primary-50),
+                transparent
+            );
+        }
+
+        &:disabled,
+        &[aria-disabled='true'] {
+            color: var(--color-neutral-500);
+            cursor: not-allowed;
+            background: var(--color-neutral-200);
+            border-color: transparent;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+}

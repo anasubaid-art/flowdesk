@@ -1,0 +1,28 @@
+@use '../abstracts/tokens' as *;
+@layer components {
+    .logo {
+        display: flex;
+        align-items: center;
+        min-height: c$touch-target;
+
+        &--img {
+            display: block;
+            width: $logo-width;
+            height: $logo-height;
+        }
+
+        &--img--dark {
+            display: none;
+        }
+    }
+
+    [data-theme='dark'] .logo {
+    &--img--light {
+        display: none;
+    }
+
+    &--img--dark {
+        display: block;
+    }
+  }
+}

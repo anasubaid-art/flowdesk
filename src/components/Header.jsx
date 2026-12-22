@@ -1,12 +1,13 @@
 import {useState} from 'react';
 import { Link, NavLink } from 'react-router';
+import Logo from './Logo';
 
 export default function Header() {
     const [open, setOpen] = useState(false);
     return (
         <header className='header'>
-            <Link to="/" className='header--logo'>FlowDesk</Link>
-            <button type='button' className='header--toggle' aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
+            <Logo/>
+            <button type='button' className='hrader--toggle' aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
             <nav className={open ? 'header--nav header--nav--open' : 'header--nav'} onClick={() => setOpen(false)}>
                 <Link to="/#features" className='header--link'>Features</Link>
                 <NavLink to="/how-it-works" className='header--link'>How it works</NavLink>
