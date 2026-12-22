@@ -13,6 +13,7 @@
         text-decoration: none;
         cursor: pointer;
         border: $border-width solid transparent;
+        border-radius: var(--radius-8);
         transition: background-color $duration-150 $easing;
 
         &:focus-visible {

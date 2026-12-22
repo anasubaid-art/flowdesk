@@ -9,8 +9,13 @@
         font-size: $font-sm;
         line-height: $line-sm;
 
+        &--inner {
+            max-width: $container-max;
+            margin: 0 auto;
+        }
+
         &--title {
-            margin-bottom: var(--space-8);
+            margin: 0 0 var(--space-8);
             font-size: $font-sm;
             line-height: $line-sm;
         }
@@ -21,6 +26,14 @@
             min-height: $touch-target;
             color: var(--color-neutral-500);
             text-decoration: none;
+
+            &:hover {
+                color: var(--color-neutral-900);
+            }
+
+            &:focus-visible {
+                @include focus-ring;
+            }
         }
 
         &--copy {
@@ -32,6 +45,10 @@
 
         @include respond-to('md') {
             padding: var(--space-48) var(--space-32);
+
+            &--link {
+                min-height: var(--space-32);
+            }
         }
     }
 }

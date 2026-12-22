@@ -2,8 +2,9 @@
 @layer components {
     .logo {
         display: flex;
+        flex-shrink: 0;
         align-items: center;
-        min-height: c$touch-target;
+        min-height: $touch-target;
 
         &--img {
             display: block;
