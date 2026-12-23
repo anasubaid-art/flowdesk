@@ -1,0 +1,51 @@
+@use '../abstracts/tokens' as *;
+
+@layer components {
+    .logo-strip {
+        padding: var(--space-16) var(--space-16);
+        background: var(--color-neutral-50);
+        border-top: $border-width solid var(--color-neutral-200);
+        border-bottom: $border-width solid var(--color-neutral-200);
+
+        &--inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        &--title  {
+            margin: 0 0 var(--space-12);
+            font-size: $font-caption;
+            font-weight: $weight-medium;
+            line-height: $line-caption;
+            color: var(--color-neutral-500);
+            text-align: center;
+        }
+
+        &--list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-12);
+            padding: 0;
+            margin: 0 auto;
+            list-style: none;
+
+            @media (min-width: 768px) {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        &--item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            padding: var(--space-8);
+            font-size: $font-caption;
+            font-weight: $weight-medium;
+            color: var(--color-neutral-500);
+            text-align: center;
+            background: var(--color-neutral-200);
+            border-radius: var(--radius-8);
+        }
+    }
+}

@@ -1,0 +1,95 @@
+@use '../abstracts/tokens' as *;
+
+@layer components {
+    .features {
+        padding: var(--space-64) var(--space-16);
+        background: var(--color-neutral-0);
+
+        &--inner {
+            max-width: $container-max;
+            margin: 0 auto;
+        }
+
+        &--heading {
+            max-width: 650px;
+            margin: 0 auto var(--space-32);
+            text-align: center;
+
+            h2 {
+                margin: 0 0 var(--space-8);
+                font-size: 32px;
+                line-height: 1.25;
+                font-weight: $weight-bold;
+                color: var(--color-neutral-900);
+            }
+
+            p {
+                margin: 0;
+                font-size: $font-sm;
+                line-height: $line-sm;
+                color: var(--color-neutral-500);
+            }
+        }
+
+        &--grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-16);
+
+            @media (min-width: 640px) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            @media (min-width: 1024px) {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        &--card {
+            min-height: 180px;
+            padding: var(--space-24);
+            background: var(--color-neutral-0);
+            border: $border-width solid var(--color-neutral-200);
+            border-radius: 12px;
+            transition: 
+            transform $duration-150 $easing,
+            box-shadow $duration-150 $easing;
+
+            &:hover {
+                transform: translate(-3px);
+                box-shadow: map-get($shadows, 'sm');
+            }
+
+            h3 {
+                margin: var(--space-16) 0 var(--space-8);
+                font-size: $font-lg;
+                line-height: $line-lg;
+                font-weight: $weight-semibold;
+                color: var(--color-neutral-900);
+            }
+
+            p {
+                margin: 0;
+                font-size: $font-sm;
+                line-height: $line-sm;
+                color: var(--color-neutral-500);
+            }
+        }
+
+        &--icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--color-neutral-50);
+            border-radius: 8px;
+
+            img {
+                width: 20px;
+                height: 20px;
+                object-fit: contain;
+            }
+        }
+    }
+}

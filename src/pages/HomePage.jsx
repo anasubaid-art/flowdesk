@@ -1,9 +1,12 @@
 import {Link} from 'react-router';
 import heroImage from '../assets/illustrations/hero-board-preview.svg';
 import heroImage2x from '../assets/illustrations/hero-board-preview@2x.png';
+import LogoStrip from '../components/LogoStrip';
+import Features from '../components/Features';
 
 export default function HomePage() {
     return (
+        <>
         <section className='hero grid grid-cols-1 lg:grid-cols-2 items-center gap-32'>
             <div>
                 <p className='hero--badge'>New: Board view with drag and drop</p>
@@ -17,5 +20,8 @@ export default function HomePage() {
             </div>
             <img className='hero--image' src={heroImage} srcSet={`${heroImage} 1x, ${heroImage2x} 2x`} width="600" height="256" alt="FlowDesk board preview with three columns of task cards"/>
         </section>
+        <LogoStrip/>
+        <Features/>
+        </>
     );
 }
