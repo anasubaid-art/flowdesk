@@ -1,0 +1,76 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+@layer components {
+    .faq {
+        max-width: $narrow-max;
+        margin: 0 auto;
+        padding: var(--space-64) var(--space-16);
+        scroll-margin-top: $scroll-offset;
+
+        h2 {
+            margin: 0 0 var(--space-32);
+            font-size: 32px;
+            line-height: 1.25;
+            font-weight: $weight-bold;
+            text-align: center;
+            color: var(--color-neutral-900);
+        }
+
+        details {
+            background: var(--color-neutral-0);
+            border: $border-width solid var(--color-neutral-200);
+            border-radius: var(--radius-12);
+            margin-bottom: var(--space-16);
+
+            &[open] {
+                border-color: var(--color-primary-5oo);
+            }
+        }
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-16);
+            padding: var(--space-16) var(--space-24);
+            min-height: $touch-target;
+            font-size: $font-lg;
+            font-weight: $weight-semibold;
+            line-height: $line-lg;
+            color: var(--color-neutral-900);
+            cursor: pointer;
+            list-style: none;
+
+            &::webkit-details-maker {
+                display: none;
+            }
+
+            &::after {
+                content: '+';
+                font-size: 24px;
+                color: var(--color-primary-5oo);
+            }
+
+            &:hover {
+                color: var(--color-primary-5oo);
+            }
+
+            &:focus-visible {
+                @include focus-ring;
+            }
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        p {
+            margin: 0;
+            padding: 0 var(--space-24) var(--space-24);
+            font-size: $font-sm;
+            line-height: $line-sm;
+            color: var(--color-neutral-500);
+        }
+    }
+}

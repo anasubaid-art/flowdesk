@@ -9,7 +9,7 @@ const features = [
     {
         icon: boardIcon,
         title: 'Kanban boards',
-        description: 'Drag tasks between columns and see the status of every pieceof work.',
+        description: 'Drag tasks between columns and see the status of every piece of work.',
     },
     {
         icon: chartIcon,
@@ -24,7 +24,7 @@ const features = [
     {
         icon: searchIcon,
         title: 'Quick search',
-        description: 'Press Crtl + K to find any task or project in seconds.',
+        description: 'Press Ctrl + K to find any task or project in seconds.',
     },
     {
         icon: userIcon,
@@ -40,20 +40,20 @@ const features = [
 
 export default function Features() {
     return (
-        <section className='features'>
+        <section id='features' className='features'>
             <div className='features--inner'>
                 <div className='features--heading'>
-                    <h2>Everything your team needs to move work forward</h2>
-                    <p>Six tools in one worksapce. No add-ons.</p>
+                    <h2 className='features--title'>Everything your team needs to move work forward</h2>
+                    <p className='features--intro'>Six tools in one workspace. No add-ons.</p>
                 </div>
                 <div className='features--grid'>
                     {features.map((feature) => (
                         <article className='features--card' key={feature.title}>
-                            <div className='features--icon'>
-                                <img src={feature.icon} alt=''/>
+                            <div className='features--icon' aria-hidden='true'>
+                                <span className='features--glyph' style={{maskImage: `url("${feature.icon}")`}}/>
                             </div>
                             <h3>{feature.title}</h3>
-                            <p>{feature.description}</p>
+                            <p className='features--description'>{feature.description}</p>
                         </article>
                     ))}
                 </div>

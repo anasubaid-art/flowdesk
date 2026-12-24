@@ -1,8 +1,10 @@
 @use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
 
 @layer components {
     .features {
-        padding: var(--space-64) var(--space-16);
+        scroll-margin-top: $scroll-offset;
+        padding: $section-y $gutter;
         background: var(--color-neutral-0);
 
         &--inner {
@@ -11,68 +13,56 @@
         }
 
         &--heading {
-            max-width: 650px;
-            margin: 0 auto var(--space-32);
-            text-align: center;
+            max-width: $feature-heading-max;
+            margin-bottom: var(--space-48);
+            text-align: left;
+        }
 
-            h2 {
-                margin: 0 0 var(--space-8);
-                font-size: 32px;
-                line-height: 1.25;
-                font-weight: $weight-bold;
-                color: var(--color-neutral-900);
-            }
+        &--title {
+            margin: 0;
+            font-size: clamp(24px, 3vw, $display-mobile);
+            font-weight: $weight-bold;
+            line-height: 1.25;
+            color: var(--color-neutral-900);
+        }
 
-            p {
-                margin: 0;
-                font-size: $font-sm;
-                line-height: $line-sm;
-                color: var(--color-neutral-500);
-            }
+        &--intro {
+            margin: var(--space-12) 0 0;
+            font-size: $font-lg;
+            line-height: $line-lg;
+            color: var(--color-neutral-500);
         }
 
         &--grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: var(--space-16);
+            gap: var(--space-24);
 
-            @media (min-width: 640px) {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            @include respond-to('sm') {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            @media (min-width: 1024px) {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+            @include respond-to('lg') {
+                grid-template-columns: repeat(4, 1fr);
             }
         }
 
         &--card {
-            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
             padding: var(--space-24);
             background: var(--color-neutral-0);
             border: $border-width solid var(--color-neutral-200);
-            border-radius: 12px;
-            transition: 
-            transform $duration-150 $easing,
-            box-shadow $duration-150 $easing;
-
-            &:hover {
-                transform: translate(-3px);
-                box-shadow: map-get($shadows, 'sm');
-            }
+            border-radius: var(--radius-12);
+            box-sizing: border-box;
 
             h3 {
-                margin: var(--space-16) 0 var(--space-8);
-                font-size: $font-lg;
-                line-height: $line-lg;
-                font-weight: $weight-semibold;
-                color: var(--color-neutral-900);
-            }
-
-            p {
                 margin: 0;
-                font-size: $font-sm;
-                line-height: $line-sm;
-                color: var(--color-neutral-500);
+                font-size: 20px;
+                font-weight: $weight-semibold;
+                line-height: 28px;
+                color: var(--color-neutral-900);
             }
         }
 
@@ -80,16 +70,25 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: var(--color-neutral-50);
-            border-radius: 8px;
+            width: $placeholder-height;
+            height: $placeholder-height;
+            margin-bottom: var(--space-12);
+            background: var(--color-primary-50);
+            border-radius: var(--radius-8);
+        }
 
-            img {
-                width: 20px;
-                height: 20px;
-                object-fit: contain;
-            }
+        &--glyph {
+            width: $icon-lg;
+            height: $icon-lg;
+            background: var(--color-primary-600);
+            mask-position: center;
+            mask-size: contain;
+            mask-repeat: no-repeat;
+        }
+
+        &--description {
+            margin: var(--space-12) 0 0;
+            color: var(--color-neutral-500);
         }
     }
 }

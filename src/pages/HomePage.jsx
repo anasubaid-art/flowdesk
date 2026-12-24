@@ -3,14 +3,16 @@ import heroImage from '../assets/illustrations/hero-board-preview.svg';
 import heroImage2x from '../assets/illustrations/hero-board-preview@2x.png';
 import LogoStrip from '../components/LogoStrip';
 import Features from '../components/Features';
+import HowItWorks from '../components/HowItWorks';
+import FAQ from '../components/FAQ';
 
 export default function HomePage() {
     return (
         <>
-        <section className='hero grid grid-cols-1 lg:grid-cols-2 items-center gap-32'>
+        <section className='hero'>
             <div>
                 <p className='hero--badge'>New: Board view with drag and drop</p>
-                <h1 className='hero-title'>Plan, track and ship your team's work in one place</h1>
+                <h1 className='hero--title'>Plan, track and ship your team's work in one place</h1>
                 <p className='hero--text'>FlowDesk brings tasks, boards and project progress together, so everyone knows what to do next.</p>
                 <div className='flex flex-wrap gap-12'>
                     <Link to="/signup" className='button button--primary'>Start free trial</Link>
@@ -22,6 +24,8 @@ export default function HomePage() {
         </section>
         <LogoStrip/>
         <Features/>
+        <HowItWorks/>
+        <FAQ/>
         </>
     );
 }

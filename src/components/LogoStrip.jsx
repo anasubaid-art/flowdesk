@@ -11,7 +11,7 @@ export default function LogoStrip() {
         <section className="logo-strip">
             <div className="logo-strip--inner">
                 <p className="logo-strip--title">Teams that plan with FlowDesk</p>
-                <ul className="logo-strip--list grid grid-cols-2 md:grid-cols-5 gap-16">
+                <ul className="logo-strip--list">
                     {logos.map((logo) => (
                         <li key={logo} className="logo-strip--item">{logo}</li>
                     ))}

@@ -13,10 +13,10 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            justify-content: center;
-            max-width: $container-max;
+            justify-content: space-between;
+            max-width: calc($container-max + 2 * var(--space-32));
             padding: var(--space-8) var(--space-16);
-            margin: auto0 auto;
+            margin: 0 auto;
         }
 
         &--link {
@@ -44,7 +44,7 @@
 
         &--toggle {
             min-height: $touch-target;
-            padding: o var(--color-primary-500);
+            padding: 0 var(--space-16);
             font: inherit;
             color: var(--color-neutral-900);
             cursor: pointer;
@@ -84,9 +84,9 @@
             &--inner {
                 flex-wrap: nowrap;
                 justify-content: flex-start;
-                padding: var(--space-8) var(--space-32);
+                padding: var(--space-16) var(--space-32);
             }
-            &--toogle {
+            &--toggle {
                 display: none;
             }
 

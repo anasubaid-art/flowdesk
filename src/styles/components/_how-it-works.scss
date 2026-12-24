@@ -1,0 +1,94 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+@layer components {
+    .steps {
+        width: 100%;
+        padding: var(--space-48) var(--space-16);
+        scroll-margin-top: $scroll-offset;
+        background: var(--color-neutral-50);
+        border-top: $border-width solid var(--color-neutral-200);
+        border-bottom: $border-width solid var(--color-neutral-200);
+
+        &--inner {
+            width: 100%;
+            max-width: $container-max;
+            margin: 0 auto;
+        }
+
+        &--title {
+            margin: 0 0 var(--space-32);
+            font-size: 24px;
+            font-weight: $weight-bold;
+            line-height: 32px;
+            color: var(--color-neutral-900);
+        }
+
+        &--list {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-32);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        &--item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+        }
+
+        &--number {
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            width: $step-number;
+            height: $step-number;
+            margin-bottom: var(--space-12);
+            font-weight: $weight-bold;
+            color: var(--color-neutral-0);
+            background: var(--color-primary-500);
+            border-radius: var(--radius-full);
+        }
+
+        &--heading {
+            margin: 0 0 var(--space-8);
+            font-size: $font-lg;
+            font-weight: $weight-semibold;
+            line-height: $line-lg;
+            color: var(--color-neutral-900);
+        }
+
+        &--text {
+            margin: 0;
+            font-size: $font-sm;
+            line-height: $line-sm;
+            overflow-wrap: anywhere;
+            color: var(--color-neutral-500);
+        }
+
+        @include respond-to('md') {
+            padding: var(--space-64) var(--space-32);
+
+            &--list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @include respond-to('lg') {
+            padding: var(--space-96) var(--space-32);
+
+            &--title {
+                margin-bottom: var(--space-48);
+                font-size: 32px;
+                line-height: 40px;
+            }
+
+            &--list {
+                gap: var(--space-32);
+            }
+        }
+    }
+}

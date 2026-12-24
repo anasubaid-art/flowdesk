@@ -27,12 +27,21 @@
             color: var(--color-neutral-500);
             text-decoration: none;
 
-            &:hover {
-                color: var(--color-neutral-900);
+            &:is(a) {
+                cursor: pointer;
+                transition: color $duration-150 $easing;
+
+                &:hover {
+                    color: var(--color-neutral-900);
+                }
+
+                &:focus-visible {
+                    @include focus-ring;
+                }
             }
 
-            &:focus-visible {
-                @include focus-ring;
+            &:is(span) {
+                cursor: pointer;
             }
         }
 

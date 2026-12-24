@@ -2,7 +2,9 @@
 
 @layer components {
     .logo-strip {
-        padding: var(--space-16) var(--space-16);
+        padding: var(--space-32) var(--space-16);
+        text-align: center;
+        color: var(--color-neutral-500);
         background: var(--color-neutral-50);
         border-top: $border-width solid var(--color-neutral-200);
         border-bottom: $border-width solid var(--color-neutral-200);
@@ -13,37 +15,31 @@
         }
 
         &--title  {
-            margin: 0 0 var(--space-12);
-            font-size: $font-caption;
+            margin: 0 0 var(--space-16);
+            font-size: $font-sm;
             font-weight: $weight-medium;
-            line-height: $line-caption;
-            color: var(--color-neutral-500);
-            text-align: center;
+            line-height: $line-sm;
         }
 
         &--list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--space-12);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 24px);
             padding: 0;
-            margin: 0 auto;
+            margin: 0;
             list-style: none;
-
-            @media (min-width: 768px) {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-            }
         }
 
         &--item {
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 34px;
-            padding: var(--space-8);
+            flex: 1 0 80px;
+            max-width: $logo-width;
+            min-height: $placeholder-height;
             font-size: $font-caption;
             font-weight: $weight-medium;
-            color: var(--color-neutral-500);
-            text-align: center;
             background: var(--color-neutral-200);
             border-radius: var(--radius-8);
         }
