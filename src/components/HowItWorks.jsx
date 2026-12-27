@@ -5,7 +5,7 @@ const steps = [
     },
     {
         title: 'Add projects and tasks',
-        description: 'Move tasks across the board and watch progress on the dashboard.',
+        description: 'Break work into tasks with owners, due  dates and priority.',
     },
     {
         title: 'Track progress',

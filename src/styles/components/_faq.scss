@@ -3,74 +3,105 @@
 
 @layer components {
     .faq {
-        max-width: $narrow-max;
-        margin: 0 auto;
         padding: var(--space-64) var(--space-16);
         scroll-margin-top: $scroll-offset;
+        background: var(--color-neutral-50);
 
-        h2 {
+        &--inner {
+            width: 100%;
+            max-width: $narrow-max;
+            margin: 0 auto;
+        }
+
+        &--title {
             margin: 0 0 var(--space-32);
-            font-size: 32px;
-            line-height: 1.25;
-            font-weight: $weight-bold;
             text-align: center;
+            font-size: 24px;
+            font-weight: $weight-bold;
+            line-height: 32px;
             color: var(--color-neutral-900);
         }
 
-        details {
+        &--list {
+            width: 100%;
             background: var(--color-neutral-0);
             border: $border-width solid var(--color-neutral-200);
             border-radius: var(--radius-12);
-            margin-bottom: var(--space-16);
+        }
 
-            &[open] {
-                border-color: var(--color-primary-5oo);
+        &--item {
+            padding: 0 var(--space-24);
+
+            &:not(:last-child) {
+                border-bottom: $border-width solid var(--color-neutral-200);
             }
         }
 
-        summary {
+        &--heading {
+            margin: 0;
+            padding: 0;
+        }
+
+        &--question {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: var(--space-16);
-            padding: var(--space-16) var(--space-24);
-            min-height: $touch-target;
-            font-size: $font-lg;
+            width: 100%;
+            min-height: 56px;
+            padding: var(--space-16) 0;
+            background: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: $font-sm;
             font-weight: $weight-semibold;
-            line-height: $line-lg;
+            line-height: $line-sm;
+            text-align: left;
             color: var(--color-neutral-900);
             cursor: pointer;
-            list-style: none;
-
-            &::webkit-details-maker {
-                display: none;
-            }
-
-            &::after {
-                content: '+';
-                font-size: 24px;
-                color: var(--color-primary-5oo);
-            }
-
-            &:hover {
-                color: var(--color-primary-5oo);
-            }
 
             &:focus-visible {
                 @include focus-ring;
             }
         }
 
-        details[open] summary::after {
-            content: '-';
+        &--icon {
+            display: block;
+            flex-shrink: 0;
+            width: var(--space-8);
+            height: var(--space-8);
+            margin-right: var(--space-4);
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg);
+            transition: transform $duration-150 $easing;
         }
 
-        p {
+        &--question[aria-expanded='true'] &--icon {
+            transform: rotate(225deg);
+        }
+
+        &--answer {
             margin: 0;
-            padding: 0 var(--space-24) var(--space-24);
+            padding: 0 0 var(--space-16);
             font-size: $font-sm;
             line-height: $line-sm;
             color: var(--color-neutral-500);
+        }
+
+        @include respond-to('md') {
+            padding: var(--space-96) var(--space-32);
+
+            &--title {
+                font-size: 32px;
+                line-height: 40px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &--icon {
+            transition: none;
+            }
         }
     }
 }
