@@ -1,0 +1,51 @@
+[
+    {
+        "id": "1",
+        "title": "Build kanban drag and drop",
+        "projectId": "1",
+        "assigneeId": "1",
+        "status": "todo",
+        "priority": "high",
+        "dueDate": "2026-12-29",
+        "completedAt": null
+    },
+    {
+        "id": "2",
+        "title": "Write sign-up form validation",
+        "projectId": "1",
+        "assigneeId": "1",
+        "status": "inprogress",
+        "priority": "high",
+        "dueDate": "2026-12-30",
+        "completedAt": null
+    },
+    {
+        "id": "3",
+        "title": "Design empty status",
+        "projectId": "2",
+        "assigneeId": "2",
+        "status": "review",
+        "priority": "medium",
+        "dueDate": "2026-12-27",
+        "completedAt": null
+    },
+    {
+        "id": "4",
+        "title": "Set up Stylelint rules",
+        "projectId": "1",
+        "assigneeId": "1",
+        "status": "done",
+        "priority": "low",
+        "dueDate": "2026-12-28",
+        "completedAt": "2026-12-28"
+    },{
+        "id": "5",
+        "title": "Draft  launch email",
+        "projectId": "3",
+        "assigneeId": "3",
+        "status": "todo",
+        "priority": "medium",
+        "dueDate": "2026-12-31",
+        "completedAt": null
+    }
+]

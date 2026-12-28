@@ -1,0 +1,20 @@
+[
+    {
+        "id": "1",
+        "name": "Website redesign",
+        "color": "#4f46e5",
+        "members": ["1", "2", "3"]
+    },
+    {
+        "id": "2",
+        "name": "Mobile app",
+        "color": "#16a34a",
+        "members": ["1", "2"]
+    },
+    {
+        "id": "3",
+        "name": "Marketing launch",
+        "color": "#d97706",
+        "members": ["1", "3"]
+    }
+]
