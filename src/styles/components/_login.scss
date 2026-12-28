@@ -1,0 +1,250 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+@layer components {
+    .login {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 100dvh;
+        background: var(--color-neutral-0);
+
+        &--left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-32) var(--space-24);
+            min-width: 0;
+        }
+
+        &--content {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        &--title {
+            margin: var(--space-24) 0 var(--space-8);
+            font-size: $display-mobile;
+            font-weight: $weight-bold;
+            line-height: $display-mobile-line;
+            color: var(--color-neutral-900);
+        }
+
+        &--subtitle {
+            margin: 0 0 var(--sspace-24);
+            color: var(--color-neutral-500);
+        }
+
+        &--form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-24);
+        }
+
+        &--field {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+
+            label {
+                font-size: $font-sm;
+                font-weight: $weight-medium;
+                color: var(--color-neutral-900);
+            }
+
+            input {
+                width: 100%;
+                min-height: $touch-target;
+                padding: var(--space-12) var(--space-16);
+                border: $border-width solid var(--color-neutral-200);
+                border-radius: var(--radius-8);
+                background: var(--color-neutral-0);
+                color: var(--color-neutral-900);
+                font: inherit;
+
+                &:focus {
+                    @include focus-ring;
+                    border-color: var(--color-primary-500);
+                }
+
+                &::placeholder {
+                    color: var(--color-neutral-500);
+                }
+            }
+        }
+
+        &--label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        &--forgot {
+            font-size: $font-sm;
+            font-weight: $weight-medium;
+            color: var(--color-primary-500);
+        }
+
+        &--password {
+            position: relative;
+
+            input {
+                padding-right: var(--space-64);
+            }
+        }
+
+        &--eye {
+            position: absolute;
+            right: var(--space-12);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: $touch-target;
+            background: transparent;
+            border: none;
+            color: var(--color-neutral-500);
+            cursor: pointer;
+
+            &:focus-visible {
+                @include focus-ring;
+            }
+        }
+
+        &--remember {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            font-size: $font-sm;
+            cursor: pointer;
+
+            input {
+                width: 18px;
+                height: 18px;
+                margin: 0;
+                accent-color: var(--color-primary-500);
+                cursor: pointer;
+            }
+        }
+
+        &--error {
+            padding: var(--space-12) var(--space-16);
+            margin-bottom: var(--space-16);
+            color: var(--color-danger-500);
+            border: $border-width solid var(--color-danger-500);
+            border-radius: var(--radius-8);
+            font-size: $font-sm;
+        }
+
+        .button {
+            width: 100%;
+            min-height: var(--space-48);
+        }
+
+        &--signup {
+            margin: var(--space-24) 0 0;
+            text-align: center;
+            font-size: $font-sm;
+            color: var(--color-neutral-500);
+
+            a {
+                color: var(--color-primary-500);
+                font-weight: $weight-semibold;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        &--right {
+            display: none;
+            background: var(--color-primary-500);
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-48);
+            min-width: 0;
+        }
+
+        &--preview  {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        &--headline {
+            margin: 0 0 var(--space-32);
+            font-size: $display-mobile;
+            font-weight: $weight-bold;
+            line-height: $display-mobile-line;
+            color: var(--color-neutral-0);
+        }
+
+        &--card {
+            padding: var(--space-24);
+            background: var(--color-neutral-0);
+            border-radius: var(--radius-16);
+            box-shadow: var(--shadow-lg);
+
+            h3 {
+                margin: var(--space-12) 0;
+                font-size: $font-lg;
+                font-weight: $weight-semibold;
+                color: var(--color-neutral-900);
+            }
+
+            p {
+                margin: var(--space-12) 0 0;
+                font-size: $font-caption;
+                color: var(--color-neutral-500);
+            }
+        }
+
+        &--card-header {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--space-8);
+            font-size: $font-caption;
+            color: var(--color-neutral-500);
+        }
+        &--progress {
+            display: block;
+            width: 100%;
+            height: var(--space-8);
+            border: none;
+            appearance: none;
+            overflow: hidden;
+            border-radius: var(--radius-full);
+            background: var(--color-neutral-200);
+
+            &::-webkit-progress-bar {
+                background: var(--color-neutral-200);
+            }
+
+            &::-webkit-progress-value {
+                background: var(--color-primary-500);
+                border-radius: var(--radius-full);
+            }
+
+            &::-moz-progress-bar {
+                background: var(--color-primary-500);
+                border-radius: var(--radius-full);
+            }
+        }
+
+        @include respond-to('md') {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            &--right {
+                display: flex;
+            }
+        }
+
+        @include respond-to('lg') {
+            &--left,
+            &--right {
+                padding: var(--space-64);
+            }
+        }
+    }
+}

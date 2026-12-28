@@ -2,6 +2,7 @@ import {Routes, Route} from 'react-router';
 import PublicLayout from './layouts/PublicLayout';
 import HomePage from './pages/HomePage';
 import PricingPage from './pages/PricingPage';
+import LoginPage from './pages/LoginPage';
 
 function Page({title}) {
   return <h1 className="p-16">{title}</h1>;
@@ -15,7 +16,7 @@ export default function App() {
       <Route path="/how-it-works" element={<Page title="How it works"/>} />
       <Route path="/pricing" element={<PricingPage/>} />
       </Route>
-      <Route path="/login" element={<Page title="Login"/>} />
+      <Route path="/login" element={<LoginPage/>} />
       <Route path="/signup" element={<Page title="Sign up"/>} />
       <Route path="/app/dashboard" element={<Page title="Dashboard"/>} />
       <Route path="/app/board" element={<Page title="Board"/>} />
