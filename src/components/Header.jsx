@@ -14,7 +14,7 @@ export default function Header() {
             <nav id='main-nav' aria-label='Main' className={open ? 'header--nav header--nav--open' : 'header--nav'} onClick={() => setOpen(false)}>
                 <div className='header--links'>
                 <Link to="/#features" className='header--link'>Features</Link>
-                <NavLink to="/#how-it-works" className='header--link'>How it works</NavLink>
+                <Link to="/#how-it-works" className='header--link'>How it works</Link>
                 <NavLink to="/pricing" className='header--link'>Pricing</NavLink>
                 <Link to="/#faq" className='header--link'>FAQ</Link>
                 </div>

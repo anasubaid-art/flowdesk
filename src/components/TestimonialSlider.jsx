@@ -29,10 +29,23 @@ const testimonials = [
 
 export default function TestimonialSlider() {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isPaused] = useState(() =>
-    window.matchMedia('(prefers-reduce-motion: reduce)').matches
+    const [isPaused, setIsPaused] = useState(false);
+    const [isHovered, setIsHovered] = useState(false);
+    const [reducedMotion, setReducedMotion] = useState(() =>
+    window.matchMedia('(prefer-reduced-motion: reduce)').matches
 );
-const [isHovered, setIsHovered] = useState(false);
+useEffect(() => {
+    const media  = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+    const handleChange = (event) => {
+        setReducedMotion(event.matches);
+    };
+    media.addEventListener('change', handleChange);
+    return () => {
+        media.removeEventListener('change', handleChange);
+    };
+}, []);
 const current = testimonials[currentIndex];
 function nextSlide() {
     setCurrentIndex((prev) =>
@@ -59,7 +72,7 @@ function handleKeyDown(event) {
 }
 
 useEffect(() => {
-    if (isPaused || isHovered) return;
+    if (isPaused || isHovered || reducedMotion) return;
     const interval = setInterval(() => {
         setCurrentIndex((prev) =>
         (prev + 1) % testimonials.length
@@ -67,7 +80,7 @@ useEffect(() => {
    }, 5000);
 
    return () => clearInterval(interval);
-}, [isPaused, isHovered]);
+}, [isPaused, isHovered, reducedMotion]);
 
 return (
     <section className="testimonial" aria-label="Customer testimonials" aria-roledescription="carousel" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onKeyDown={handleKeyDown}>
@@ -79,8 +92,8 @@ return (
                 <div className="testimonial--avatar">
                     {current.initials}
                 </div>
-                <div className="testimonail--info">
-                    <h3 className="testimonail--name">
+                <div className="testimonial--info">
+                    <h3 className="testimonial--name">
                         {current.name}
                     </h3>
                     <p className="testimonial--role">
@@ -89,7 +102,15 @@ return (
                 </div>
             </div>
             <div className="testimonial--controls">
-                <button type="button" className="testimonial--arrow" onClick={prevSlide} aria-label="Previous testimonail">
+                {!reducedMotion && (
+                    <button type="button" className="testimonial--pause" onClick={() => setIsPaused((prev) => !prev)} aria-label={
+                        isPaused
+                        ? 'Play testimonials'
+                        : 'Pause testimonials'}>
+                            {isPaused ? 'Play' : 'Pause'}
+                        </button>
+                )}
+                <button type="button" className="testimonial--arrow" onClick={prevSlide} aria-label="Previous testimonial">
                     ‹
                 </button>
                 <div className="testimonial--dots">
@@ -105,7 +126,7 @@ return (
                         />
                     ))}
                 </div>
-                <button type="button" className="testimonial--arrow" onClick={nextSlide} aria-label="Next testimonail">
+                <button type="button" className="testimonial--arrow" onClick={nextSlide} aria-label="Next testimonial">
                     ›
                 </button>
             </div>

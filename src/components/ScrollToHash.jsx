@@ -4,7 +4,14 @@ import { useLocation } from "react-router";
 export default function ScrollToHash() {
     const {hash, key} = useLocation();
     useEffect(() => {
-        if (!hash) return;
+        if (!hash) {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: 'instant',
+            });
+            return;
+        }
         const element = document.getElementById(hash.slice(1));
 
         if (element) {

@@ -93,7 +93,7 @@ export default function DashboardPage() {
             color: 'var(--color-danger-500)',
         },
     ];
-    const firstName = user?.name?.trim().split('')[0] || 'User';
+    const firstName = user?.name?.trim().split(' ')[0] || 'User';
     const hour = new Date().getHours();
     const greeting =
         hour < 12

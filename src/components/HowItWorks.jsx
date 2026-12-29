@@ -1,15 +1,15 @@
 const steps = [
     {
         title: 'Createa workspace',
-        description: 'Sign up, name your workspace and invite your team by email',
+        description: 'Sign up, name your workspace and invite your team by email.',
     },
     {
         title: 'Add projects and tasks',
-        description: 'Break work into tasks with owners, due  dates and priority.',
+        description: 'Break work into tasks with owners, due dates and priority.',
     },
     {
         title: 'Track progress',
-        description: 'Move tasks across the board and watch progress on the dashboard',
+        description: 'Move tasks across the board and watch progress on the dashboard.',
     },
 ];
 

@@ -4,8 +4,9 @@ const rows = [
     ['Projects', '3', 'Unlimited', 'Unlimited'],
     ['Kanban board', 'Yes', 'Yes', 'Yes'],
     ['File storage', '1 GB', '50 GB', '500 GB'],
-    ['Roles and permissions', '_', 'Yes', 'Yes'],
-    ['Priority support', '_', '_', 'Yes'],
+    ['Roles and permissions', 'No', 'Yes', 'Yes'],
+    ['Priority support', 'Np', 'No', 'Yes'],
+    ['Audit log', 'No', 'No', 'Yes'],
 ];
 
 export default function ComparePlans() {

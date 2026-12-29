@@ -30,7 +30,7 @@
         }
 
         &--subtitle {
-            margin: 0 0 var(--sspace-24);
+            margin: 0 0 var(--space-24);
             color: var(--color-neutral-500);
         }
 
@@ -79,9 +79,25 @@
         }
 
         &--forgot {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            font: inherit;
             font-size: $font-sm;
             font-weight: $weight-medium;
             color: var(--color-primary-500);
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        #password-help {
+            font-size: 13px;
+            line-height: 20px;
+            color: var(--color-neutral-500);
+            margin: 0;
         }
 
         &--password {

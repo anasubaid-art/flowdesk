@@ -37,7 +37,7 @@
             flex-shrink: 0;
             border-radius: var(--radius-full);
             background: var(--color-primary-50);
-            color: var(--color--primary-600);
+            color: var(--color-primary-600);
             font-weight: $weight-bold;
         }
 
@@ -61,7 +61,7 @@
         }
 
         &--controls {
-            display: flex;
+            display: wrap;
             align-items: center;
             justify-content: center;
             gap: var(--space-12);
@@ -107,7 +107,7 @@
         &--dot {
             display: grid;
             place-items: center;
-            width: var(--arrow--space-24);
+            width: var(--space-24);
             height: $touch-target;
             padding: 0;
             border: none;

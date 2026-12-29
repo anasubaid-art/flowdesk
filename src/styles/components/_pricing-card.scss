@@ -89,11 +89,14 @@
             font-weight: $weight-semibold;
         }
 
-        .button:disabled {
-            background: var(--color-neutral-0);
-            color: var(--color-neutral-900);
-            border-color: var(--color-neutral-200);
-            cursor: not-allowed;
+        &--unavailable {
+            display: grid;
+            place-items: center;
+            min-height: var(--space-48);
+            margin: 0;
+            text-align: center;
+            font-size: $font-sm;
+            color: var(--color-neutral-500);
         }
 
         &--features {

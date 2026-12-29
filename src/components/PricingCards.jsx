@@ -81,6 +81,8 @@ export default function PricingCards({yearly}) {
                                 <span className="pricing-card--period">
                                     {plan.price === 0
                                     ? 'forever'
+                                    : yearly
+                                    ? 'per user / month,billed yearly'
                                     : 'per user / month'}
                                 </span>
                             </div>
@@ -93,7 +95,7 @@ export default function PricingCards({yearly}) {
                                     {plan.button}
                                 </Link>
                             ) : (
-                                <button type="button" className="button button--secondary" disabled>
+                                <button className="pricing-card--unavailable">
                                     {plan.button}
                                 </button>
                             )}

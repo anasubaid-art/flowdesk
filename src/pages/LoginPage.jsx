@@ -13,6 +13,7 @@ export default function LoginPage() {
     });
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [showHelp, setShowHelp] = useState(false);
     const [rememberMe, setRememberMe] = useState(() => {
         return Boolean(localStorage.getItem('flowdesk-email'));
     });
@@ -121,10 +122,14 @@ export default function LoginPage() {
                         <div className='login--field'>
                             <div className='login--label'>
                                 <label htmlFor='password'>Password</label>
-                                <span className='login--forgot'>
+                                <button type='button' aria-expanded={showHelp} aria-controls='password-help' onClick={() => setShowHelp((prev) => !prev)} className='login--forgot'>
                                     Forgot password?
-                                </span>
+                                </button>
                             </div>
+                            <p id='password-help' hidden={!showHelp}>
+                                Password reset is unavailable in this demo.
+                                Please use the demo credentials provided in the README.
+                            </p>
                             <div className='login--password'>
                                 <input
                                 id='password'

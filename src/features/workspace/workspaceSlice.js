@@ -18,11 +18,14 @@ export const fetchWorkspace = createAsyncThunk(
       responses.map((response) => response.json()),
     );
 
+    const saveWorkspace = JSON.parse(
+      localStorage.getItem('flowdesk-workspace') || 'null'
+    );
     return {
       users,
       projects,
-      tasks,
-      activities,
+      tasks: saveWorkspace?.tasks ?? tasks,
+      activities: saveWorkspace?.activities ?? activities,
     };
   },
   {
