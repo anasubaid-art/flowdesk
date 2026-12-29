@@ -23,3 +23,13 @@
 @use 'components/topbar';
 @use 'components/project-modal';
 @use 'components/task-modal';
+@use 'components/board';
+@use 'components/board-card';
+@use 'components/board-list';
+@use 'components/task-drawer';
+@use 'components/edit-task';
+@use 'components/task-checklist';
+@use 'components/task-comments';
+@use 'components/undo-toast';
+@use 'components/projects';
+@use 'components/settings';

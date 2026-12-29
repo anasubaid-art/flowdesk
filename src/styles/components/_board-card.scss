@@ -1,0 +1,108 @@
+.board-card {
+    background: var(--color-neutral-0);
+    cursor: grab;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s ease;
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    &--dragging {
+        opacity: 0.4;
+    }
+
+    &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &--header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    &--id {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--color-neutral-500);
+        overflow-wrap: anywhere;
+    }
+
+    &--priority {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 4px 8px;
+        border-radius: 4px;
+        text-transform: capitalize;
+        white-space: nowrap;
+    }
+
+    &--priority-high {
+        background: #dc2626;
+        color: #fff;
+    }
+
+    &--priority-medium {
+        border: 1px solid #d97706;
+        color: var(--color-neutral-900);
+    }
+
+    &--priority-low {
+        border: 1px solid var(--color-neutral-200);
+        color: var(--color-neutral-500);
+    }
+
+    &--title {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        color: var(--color-neutral-900);
+        margin: 14px 0;
+        overflow-wrap: anywhere;
+    }
+
+    &--footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    &--meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--color-neutral-500);
+    }
+
+    &--avatars {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    &--avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--color-primary-50);
+        color: var(--color-primary-600);
+        border: 2px solid var(--color-neutral-0);
+        font-size: 11px;
+        font-weight: 600;
+
+        &:not(:first-child) {
+            margin-left: -6px;
+        }
+    }
+}

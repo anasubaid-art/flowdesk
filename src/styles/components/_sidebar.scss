@@ -152,3 +152,84 @@
         }
     }
 }
+
+.sidebar {
+    transition: width 0.25s ease;
+}
+
+.app-layout--collapsed {
+    .sidebar {
+        width: 76px;
+        padding: 16px 12px;
+    }
+
+    .sidebar--logo,
+    .sidebar--workspace,
+    .sidebar--projects,
+    .sidebar--link-text {
+        display: none;
+    }
+
+    .sidebar--nav {
+        margin-top: 8px;
+    }
+
+    .sidebar--link,
+    .sidebar--logout {
+        justify-content: center;
+        padding: 14px;
+    }
+
+    .sidebar--icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.mobile-sidebar {
+    width: min(280px, 85vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: var(--color-neutral-50);
+    color: var(--color-neutral-900);
+
+    &::backdrop {
+        background: rgba(15, 23, 42, 0.5);
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 100dvh;
+        position: relative;
+    }
+
+    &--close {
+        position: absolute;
+        top: 20px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--color-neutral-900);
+        font-size: 26px;
+        cursor: pointer;
+        z-index: 2;
+
+        &:hover {
+            background: var(--color-neutral-200);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar {
+        transition: none;
+    }
+}

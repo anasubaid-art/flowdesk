@@ -1,0 +1,134 @@
+.task-comments {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-neutral-200);
+
+    &--title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 20px;
+        color: var(--color-neutral-900);
+    }
+
+    &--list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &--item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    &--avatar {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--color-primary-50);
+        color: var(--color-primary-600);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    &--content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &--header {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        strong {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-neutral-900);
+        }
+
+        span {
+            font-size: 12px;
+            color: var(--color-neutral-500);
+        }
+    }
+
+    &--text {
+        font-size: 14px;
+        line-height: 22px;
+        margin: 6px 0;
+        color: var(--color-neutral-900);
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    &--actions {
+        display: flex;
+        gap: 16px;
+        margin-top: 6px;
+
+        button {
+            background: transparent;
+            border: none;
+            padding: 0;
+            min-height: 44px;
+            font-size: 13px;
+            color: var(--color-primary-500);
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        .task-comments--delete {
+            color: var(--color-danger-500);
+        }
+    }
+
+    &--empty {
+        font-size: 14px;
+        color: var(--color-neutral-500);
+    }
+
+    &--form {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--color-neutral-200);
+        border-radius: 8px;
+        background: var(--color-neutral-0);
+        color: var(--color-neutral-900);
+        font: inherit;
+        font-size: 14px;
+        resize: vertical;
+        box-sizing: border-box;
+
+        &:focus {
+            outline: 2px solid var(--color-primary-500);
+            outline-offset: 2px;
+        }
+    }
+
+    small {
+        color: var(--color-neutral-500);
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}

@@ -7,6 +7,9 @@ import LoginPage from './pages/LoginPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import AppLayout from './layouts/AppLayout';
 import DashboardPage from './pages/DashboardPage';
+import BoardPage from './pages/BoardPage';
+import ProjectsPage from './pages/ProjectsPage';
+import SettingsPage from './pages/SettingsPage';
 
 function Page({title}) {
   return <h1 className="p-16">{title}</h1>;
@@ -21,8 +24,8 @@ const titles = {
   '/app/dashboard': 'Dashboard',
   '/app/board': 'Board',
   '/app/projects': 'Projects',
-  'app/inbox': 'Inbox',
-  'app/settings': 'Settings',
+  '/app/inbox': 'Inbox',
+  '/app/settings': 'Settings',
 };
 export default function App() {
   const {pathname} = useLocation();
@@ -43,10 +46,10 @@ export default function App() {
       <Route element={<ProtectedRoute/>}>
       <Route element={<AppLayout/>}>
       <Route path="/app/dashboard" element={<DashboardPage/>} />
-      <Route path="/app/board" element={<Page title="Board"/>} />
-      <Route path="/app/projects" element={<Page title="Projects"/>} />
+      <Route path="/app/board" element={<BoardPage/>} />
+      <Route path="/app/projects" element={<ProjectsPage />} />
       <Route path="/app/inbox" element={<Page title="Inbox"/>} />
-      <Route path="/app/settings" element={<Page title="Settings"/>} />
+      <Route path="/app/settings" element={<SettingsPage/>} />
       </Route>
       </Route>
       <Route path="*" element={<Page title="404: Page  not found"/>} />

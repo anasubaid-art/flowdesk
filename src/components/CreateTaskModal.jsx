@@ -3,7 +3,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { createTask } from '../features/workspace/workspaceSlice';
 import searchIcon from '../assets/icons/search.svg';
 
-export default function CreateTaskModal({ onClose }) {
+export default function CreateTaskModal({
+    onClose,
+    initialProjectId,
+}) {
     const dispatch = useDispatch();
     const dialogRef = useRef(null);
 
@@ -20,7 +23,7 @@ export default function CreateTaskModal({ onClose }) {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [projectId, setProjectId] = useState(
-        String(projects[0]?.id ?? '')
+        String(initialProjectId ?? projects[0]?.id ?? '')
     );
     const [status, setStatus] = useState('todo');
     const [priority, setPriority] = useState('medium');
@@ -332,7 +335,7 @@ export default function CreateTaskModal({ onClose }) {
 
                                         <span className="task-modal--role">
                                             {String(member.id) ===
-                                            String(selectedProject?.ownerId)
+                                                String(selectedProject?.ownerId)
                                                 ? 'Owner'
                                                 : member.role || 'Member'}
                                         </span>
