@@ -4,6 +4,7 @@ const persistMiddleware = (store) => (next) => (action) => {
     const actionsToSave = [
         'workspace/toggleTaskComplete',
         'workspace/createProject',
+        'workspace/createTask',
     ];
 
     if (actionsToSave.includes(action.type)) {

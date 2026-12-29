@@ -5,9 +5,11 @@ import ProjectProgress from "../components/ProjectProgress";
 import WeeklyChart from "../components/WeeklyChart";
 import { useState } from "react";
 import CreateProjectModal from "../components/CreateProjectModal";
+import CreateTaskModal from "../components/CreateTaskModal";
 
 export default function DashboardPage() {
     const [showProjectModal, setShowProjectModal] = useState(false);
+    const [showTaskModal, setShowTaskModal] = useState(false);
     const user = useSelector((state) => state.auth.user);
     const tasks = useSelector((state) => state.workspace.tasks);
     const today = new Date();
@@ -67,9 +69,12 @@ export default function DashboardPage() {
             completedDate <= endOfWeek;
     });
 
-    const myDueTasks = dueThisWeek.filter(
-        (task) => String(task.assigneeId) === String(user.id)
-    );
+    const myDueTasks = dueThisWeek.filter((task) => {
+        const assignees = task.assigneeIds ?? [task.assigneeId];
+        return assignees.some(
+            (id) => String(id) === String(user.id)
+        );
+    });
     const stats = [
         {
             title: 'Total tasks',
@@ -122,7 +127,7 @@ export default function DashboardPage() {
                     <button type="button" className="button button--secondary" onClick={() => setShowProjectModal(true)}>
                         New project
                     </button>
-                    <button type="button" className="button button--primary" disabled>
+                    <button type="button" className="button button--primary" onClick={() => setShowTaskModal(true)}>
                         + Add task
                     </button>
                 </div>
@@ -158,6 +163,10 @@ export default function DashboardPage() {
             {showProjectModal && (
                 <CreateProjectModal
                 onClose={() => setShowProjectModal(false)} />
+            )}
+            {showTaskModal && (
+                <CreateTaskModal
+                onClose={() => setShowTaskModal(false)} />
             )}
         </div>
     );

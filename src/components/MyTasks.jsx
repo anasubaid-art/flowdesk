@@ -15,9 +15,12 @@ export default function MyTasks() {
         (state) => state.workspace.projects
     );
 
-    const myTasks = tasks.filter(
-        (task) => String(task.assigneeId) === String(user.id)
-    );
+    const myTasks = tasks.filter((task) => {
+        const assignees = task.assigneedIds ?? [task.assigneedId];
+        return assignees.some(
+            (id) => String(id) === String(user.id)
+        );
+    });
 
     function handleComplete(taskId) {
         dispatch(

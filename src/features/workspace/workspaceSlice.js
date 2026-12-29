@@ -49,6 +49,11 @@ const workspaceSlice = createSlice({
   initialState,
 
   reducers: {
+    createTask: (state, action) => {
+      const {task, activity} = action.payload;
+      state.tasks.unshift(activity);
+      state.activities.unshift(activity);
+    },
     createProject: (state, action) => {
       const {project, activity} = action.payload;
       state.projects.unshift(project);
@@ -110,7 +115,9 @@ const workspaceSlice = createSlice({
   },
 });
 
-export const {toggleTaskComplete,
+export const {
+  toggleTaskComplete,
   createProject,
+  createTask,
 } = workspaceSlice.actions;
 export default workspaceSlice.reducer;
