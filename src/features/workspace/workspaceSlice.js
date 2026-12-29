@@ -23,7 +23,7 @@ export const fetchWorkspace = createAsyncThunk(
     );
     return {
       users,
-      projects,
+      projects: saveWorkspace?.projects ?? projects,
       tasks: saveWorkspace?.tasks ?? tasks,
       activities: saveWorkspace?.activities ?? activities,
     };
@@ -49,6 +49,11 @@ const workspaceSlice = createSlice({
   initialState,
 
   reducers: {
+    createProject: (state, action) => {
+      const {project, activity} = action.payload;
+      state.projects.unshift(project);
+      state.activities.unshift(activity);
+    },
     toggleTaskComplete: (state, action) => {
       const { taskId, userId, userName, timestamp, activityId } =
         action.payload;
@@ -105,5 +110,7 @@ const workspaceSlice = createSlice({
   },
 });
 
-export const {toggleTaskComplete} = workspaceSlice.actions;
+export const {toggleTaskComplete,
+  createProject,
+} = workspaceSlice.actions;
 export default workspaceSlice.reducer;

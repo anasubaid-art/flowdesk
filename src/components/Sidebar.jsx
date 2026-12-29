@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../features/auth/authSlice";
 import Logo from "./Logo";
 import dashboardIcon from '../assets/icons/dashboard.svg';
@@ -17,15 +17,12 @@ const links = [
     {title: 'Settings', path: '/app/settings', icon:settingsIcon},
 ];
 
-const projects = [
-    {name: 'Website redesign', color: '#4f46e5'},
-    {name: 'Mobile app', color: '#16a34a'},
-    {name: 'Marketing launch', color: '#d97706'},
-];
-
 export default function Sidebar() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const projects = useSelector(
+        (state) => state.workspace.projects
+    );
 
     function handleLogout() {
         localStorage.removeItem('flowdesk-auth');
@@ -64,7 +61,7 @@ export default function Sidebar() {
                 <h3>Projects</h3>
                 {projects.map((project) => (
                     <div
-                    key={project.name}
+                    key={project.id}
                     className="sidebar--project">
                         <span className="sidebar--dot" style={{backgroundColor: project.color}}/>
                         {project.name}

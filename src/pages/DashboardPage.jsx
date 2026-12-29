@@ -3,8 +3,11 @@ import MyTasks from "../components/MyTasks";
 import ActivityFeed from "../components/ActivityFeed";
 import ProjectProgress from "../components/ProjectProgress";
 import WeeklyChart from "../components/WeeklyChart";
+import { useState } from "react";
+import CreateProjectModal from "../components/CreateProjectModal";
 
 export default function DashboardPage() {
+    const [showProjectModal, setShowProjectModal] = useState(false);
     const user = useSelector((state) => state.auth.user);
     const tasks = useSelector((state) => state.workspace.tasks);
     const today = new Date();
@@ -116,7 +119,7 @@ export default function DashboardPage() {
                     </p>
                 </div>
                 <div className="dashboard--actions">
-                    <button type="button" className="button button--secondary" disabled>
+                    <button type="button" className="button button--secondary" onClick={() => setShowProjectModal(true)}>
                         New project
                     </button>
                     <button type="button" className="button button--primary" disabled>
@@ -152,6 +155,10 @@ export default function DashboardPage() {
                 <ProjectProgress/>
                 <WeeklyChart/>
             </div>
+            {showProjectModal && (
+                <CreateProjectModal
+                onClose={() => setShowProjectModal(false)} />
+            )}
         </div>
     );
 }
