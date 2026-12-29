@@ -1,6 +1,8 @@
 import { useSelector } from "react-redux";
 import MyTasks from "../components/MyTasks";
 import ActivityFeed from "../components/ActivityFeed";
+import ProjectProgress from "../components/ProjectProgress";
+import WeeklyChart from "../components/WeeklyChart";
 
 export default function DashboardPage() {
     const user = useSelector((state) => state.auth.user);
@@ -145,6 +147,10 @@ export default function DashboardPage() {
             <div className="dashboard--middle">
                 <MyTasks/>
                 <ActivityFeed/>
+            </div>
+            <div className="dashboard--bottom">
+                <ProjectProgress/>
+                <WeeklyChart/>
             </div>
         </div>
     );
