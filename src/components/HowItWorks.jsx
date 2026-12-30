@@ -1,6 +1,6 @@
 const steps = [
     {
-        title: 'Createa workspace',
+        title: 'Create workspace',
         description: 'Sign up, name your workspace and invite your team by email.',
     },
     {

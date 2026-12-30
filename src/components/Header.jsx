@@ -20,7 +20,7 @@ export default function Header() {
                 </div>
                 <div className='header--actions'>
                 <Link to="/login" className='button button--secondary'>Sign in</Link>
-                <Link to="/signup" className='button button--primary'>Get started free</Link>
+                <Link className='button button--primary'>Get started free</Link>
                 </div>
             </nav>
             </div>

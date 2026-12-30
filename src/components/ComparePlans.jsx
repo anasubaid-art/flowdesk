@@ -5,7 +5,7 @@ const rows = [
     ['Kanban board', 'Yes', 'Yes', 'Yes'],
     ['File storage', '1 GB', '50 GB', '500 GB'],
     ['Roles and permissions', 'No', 'Yes', 'Yes'],
-    ['Priority support', 'Np', 'No', 'Yes'],
+    ['Priority support', 'No', 'No', 'Yes'],
     ['Audit log', 'No', 'No', 'Yes'],
 ];
 

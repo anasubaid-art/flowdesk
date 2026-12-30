@@ -6,7 +6,7 @@ const plans = [
         description: 'For small teams trying FlowDesk.',
         price: 0,
         button: 'Start free',
-        path: '/signup',
+        buttonClass: 'button button--secondary',
         popular: false,
         features: [
             'Up to 5 members',
@@ -20,7 +20,7 @@ const plans = [
         description: 'For growing teams that ship every week.',
         price: 10,
         button: 'Start 14-day trial',
-        path: '/signup',
+        buttonClass: 'button button--primary',
         popular: true,
         features: [
             'Up to 50 members',
@@ -34,7 +34,7 @@ const plans = [
         description: 'For companies with many teams.',
         price: 20,
         button: 'Contact sales',
-        path: null,
+        buttonClass: 'button button--secondary',
         popular: false,
         features: [
             'Unlimited members',
@@ -82,23 +82,13 @@ export default function PricingCards({yearly}) {
                                     {plan.price === 0
                                     ? 'forever'
                                     : yearly
-                                    ? 'per user / month,billed yearly'
+                                    ? 'per user / month, billed yearly'
                                     : 'per user / month'}
                                 </span>
                             </div>
-                            {plan.path ? (
-                                <Link to={plan.path} className={`button ${
-                                    plan.popular
-                                    ? 'button--primary'
-                                    : 'button--secondary'
-                                }`}>
-                                    {plan.button}
-                                </Link>
-                            ) : (
-                                <button className="pricing-card--unavailable">
-                                    {plan.button}
-                                </button>
-                            )}
+                            <button type="button" className={plan.buttonClass} disabled>
+                                {plan.button}
+                            </button>
                             <ul className="pricing-card--features">
                                 {plan.features.map((feature) => (
                                     <li key={feature} className="pricing-card--feature">

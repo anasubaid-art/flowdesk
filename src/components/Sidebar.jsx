@@ -13,7 +13,7 @@ const links = [
     { title: 'Dashboard', path: '/app/dashboard', icon: dashboardIcon },
     { title: 'Board', path: '/app/board', icon: boardIcon },
     { title: 'Projects', path: '/app/projects', icon: folderIcon },
-    { title: 'Inbox', path: '/app/inbox', icon: inboxIcon },
+    { title: 'Inbox', disabled: true, icon: inboxIcon },
     { title: 'Settings', path: '/app/settings', icon: settingsIcon },
 ];
 
@@ -45,21 +45,30 @@ export default function Sidebar() {
                 </div>
             </div>
             <nav className="sidebar--nav">
-                {links.map((link) => (
-                    <NavLink
-                        key={link.path}
-                        to={link.path}
-                        title={link.title}
-                        aria-label={link.title}
-                        className={({ isActive }) =>
-                            `sidebar--link ${isActive ? 'active' : ''}`
-                        }>
-                        <img src={link.icon} alt="" className="sidebar--icon" />
+                {links.map((link) => {
+                    const content = (
+                        <>
+                        <img src={link.icon} alt="" className="sidebar--icon"/>
                         <span className="sidebar--link-text">
                             {link.title}
                         </span>
+                        </>
+                    );
+                    if (link.disabled) {
+                        return (
+                            <span key={link.title} className="sidebar--link" role="link" aria-disabled="true" title={link.title} aria-label={link.title}>
+                                {content}
+                            </span>
+                        );
+                    }
+                    return (
+                        <NavLink key={link.path} to={link.path} title={link.title} aria-label={link.title} className={({isActive}) =>
+                        `sidebar--link ${isActive ? 'active' : ''}`
+                    }>
+                        {content}
                     </NavLink>
-                ))}
+                    );
+                })}
             </nav>
             <div className="sidebar--projects">
                 <h3>Projects</h3>

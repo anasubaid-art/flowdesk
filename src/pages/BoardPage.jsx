@@ -43,6 +43,7 @@ export default function BoardPage() {
     const [priorityFilter, setPriorityFilter] = useState('all');
     const [showTaskModal, setShowTaskModal] = useState(false);
     const [viewMode, setViewMode] = useState('board');
+    const [mobileColumn, setMobileColumn] = useState('todo');
     const [selectedTaskId, setSelectedTaskId] = useState(null);
 
     const [dragOverColumn, setDragOverColumn] = useState(null);
@@ -63,6 +64,7 @@ export default function BoardPage() {
         : String(projects[0]?.id ?? '');
 
     function setSelectedProjectId(projectId) {
+        setMobileColumn('todo');
         const params = new URLSearchParams(searchParams);
 
         params.set('project', String(projectId));
@@ -176,7 +178,14 @@ export default function BoardPage() {
                     </h1>
 
                     <p className="board--subtitle">
-                        Drag a card to change its status.
+                        <span className="board--desktop-help">
+                            {viewMode === 'board'
+                            ? 'Drag a card to change its status.'
+                            : 'Select a task title to change its status.'}
+                        </span>
+                        <span className="board--mobile-help">
+                            Tap a task title to change its status.
+                        </span>
                     </p>
                 </div>
 
@@ -269,7 +278,22 @@ export default function BoardPage() {
                             Clear filters
                         </button>
                     )}
-
+                    {viewMode === 'board' &&(
+                        <label className="board--filter">
+                            Column
+                            <select className="board--column-picker" value={mobileColumn} onChange={(event) =>
+                                setMobileColumn(event.target.value)
+                            }>
+                                {columns.map((column) => (
+                                    <option key={column.id} value={column.id}>
+                                        {column.title} ({filteredTasks.filter(
+                                            (task) => task.status === column.id
+                                        ).length})
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                    )}
                 <div className="board--view-toggle">
                     <button
                         type="button"
@@ -301,6 +325,7 @@ export default function BoardPage() {
                         return (
                             <section
                                 key={column.id}
+                                data-current={column.id === mobileColumn}
                                 className={`board--column ${dragOverColumn === column.id
                                     ? 'board--column-active'
                                     : ''

@@ -19,12 +19,10 @@ const titles = {
   '/': 'Home',
   '/pricing': 'Pricing',
   '/login': 'Sign in',
-  '/signup': 'Sign up',
   '/how-it-works': 'How it works',
   '/app/dashboard': 'Dashboard',
   '/app/board': 'Board',
   '/app/projects': 'Projects',
-  '/app/inbox': 'Inbox',
   '/app/settings': 'Settings',
 };
 export default function App() {
@@ -42,13 +40,11 @@ export default function App() {
       <Route path="/pricing" element={<PricingPage/>} />
       </Route>
       <Route path="/login" element={<LoginPage/>} />
-      <Route path="/signup" element={<Page title="Sign up"/>} />
       <Route element={<ProtectedRoute/>}>
       <Route element={<AppLayout/>}>
       <Route path="/app/dashboard" element={<DashboardPage/>} />
       <Route path="/app/board" element={<BoardPage/>} />
       <Route path="/app/projects" element={<ProjectsPage />} />
-      <Route path="/app/inbox" element={<Page title="Inbox"/>} />
       <Route path="/app/settings" element={<SettingsPage/>} />
       </Route>
       </Route>

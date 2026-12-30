@@ -81,7 +81,7 @@ export default function createProjectModal({onClose}) {
             createdAt: timestamp,
         };
         const activity = {
-            id: crypto.randonUUID(),
+            id: crypto.randomUUID(),
             userId: user.id,
             userName: user.name,
             projectId,

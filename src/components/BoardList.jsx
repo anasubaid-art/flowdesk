@@ -38,7 +38,7 @@ export default function BoardList({
 
                         return (
                             <tr key={task.id}>
-                                <td>
+                                <td data-label="Task">
                                     <button
                                         type="button"
                                         className="task-open-button"
@@ -48,11 +48,11 @@ export default function BoardList({
                                     </button>
                                 </td>
 
-                                <td>
+                                <td data-label="Status">
                                     {column?.title}
                                 </td>
 
-                                <td>
+                                <td data-label="Priority">
                                     <span
                                         className={`board-card--priority board-card--priority-${task.priority}`}
                                     >
@@ -60,7 +60,7 @@ export default function BoardList({
                                     </span>
                                 </td>
 
-                                <td>
+                                <td data-label="Assignee">
                                     {assignees.length
                                         ? assignees
                                             .map((user) => user.name)
@@ -68,7 +68,7 @@ export default function BoardList({
                                         : 'Unassigned'}
                                 </td>
 
-                                <td>
+                                <td data-label="Due date">
                                     {task.dueDate
                                         ? new Date(
                                             `${task.dueDate}T00:00:00`

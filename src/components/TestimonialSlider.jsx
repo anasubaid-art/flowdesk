@@ -32,7 +32,7 @@ export default function TestimonialSlider() {
     const [isPaused, setIsPaused] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
     const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia('(prefer-reduced-motion: reduce)').matches
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
 );
 useEffect(() => {
     const media  = window.matchMedia(

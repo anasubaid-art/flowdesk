@@ -16,7 +16,7 @@ export default function MyTasks() {
     );
 
     const myTasks = tasks.filter((task) => {
-        const assignees = task.assigneedIds ?? [task.assigneedId];
+        const assignees = task.assigneeIds ?? [task.assigneeId];
         return assignees.some(
             (id) => String(id) === String(user.id)
         );

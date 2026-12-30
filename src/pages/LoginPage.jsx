@@ -179,7 +179,7 @@ export default function LoginPage() {
                     </form>
                     <p className='login--signup'>
                         No account yet?{' '}
-                        <Link to="/signup">Create one</Link>
+                        <Link>Create one</Link>
                     </p>
                 </div>
             </div>

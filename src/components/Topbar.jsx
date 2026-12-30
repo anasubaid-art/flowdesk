@@ -54,7 +54,7 @@ export default function Topbar({
     useEffect(() => {
         function handleKeyboard(event) {
             if (
-                (event.cztrlKey || event.metaKey) &&
+                (event.ctrlKey || event.metaKey) &&
                 event.key.toLowerCase() === 'k'
             ) {
                 event.preventDefault();
@@ -62,7 +62,7 @@ export default function Topbar({
                 setMenu('search');
             }
 
-            if (event.key === 'Escap') {
+            if (event.key === 'Escape') {
                 setMenu('');
                 searchRef.current?.blur();
             }
@@ -145,7 +145,7 @@ export default function Topbar({
                     <img src={searchIcon} alt="" />
                     <input ref={searchRef}
                         type="search"
-                        placeholder="Search tasks and projects"
+                        placeholder={isMobile ? 'Search' : 'Search tasks and projects'}
                         aria-label="Search  tasks and projects"
                         value={search}
                         onFocus={() => setMenu('search')}

@@ -16,7 +16,7 @@ export default function HomePage() {
                 <h1 className='hero--title'>Plan, track and ship your team's work in one place</h1>
                 <p className='hero--text'>FlowDesk brings tasks, boards and project progress together, so everyone knows what to do next.</p>
                 <div className='flex flex-wrap gap-12'>
-                    <Link to="/signup" className='button button--primary'>Start free trial</Link>
+                    <Link className='button button--primary'>Start free trial</Link>
                     <Link to="/login" className='button button--secondary'>See the app</Link>
                 </div>
                 <p className='hero--note'>14-day free trial. No credit card needed.</p>

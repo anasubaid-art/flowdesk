@@ -80,7 +80,11 @@
         color: var(--color-neutral-500);
         transition: background 0.2s ease;
 
-        &:hover {
+        &[aria-disabled="true"] {
+            cursor: not-allowed;
+        }
+
+        &:not([aria-disabled="true"]):hover {
             background: var(--color-neutral-200);
         }
 
